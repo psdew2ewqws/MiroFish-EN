@@ -1336,12 +1336,12 @@ const InterviewDisplay = {
       if (isPlaceholderText(answerText)) return ['']
 
       // Supports two numbering formats:
-      // 1. "QuestionX:" (Chinese format, backend new format)
+      // 1. "Question X:" (Chinese "问题X:" format from backend)
       // 2. "1. " or "\n1. " (number+dot, legacy format compat)
       let matches = []
       let match
 
-      // Prefer "QuestionX:" format first
+      // Prefer Chinese "QuestionX:" (问题X:) format first (backend may output in Chinese)
       const cnPattern = /(?:^|[\r\n]+)问题(\d+)[：:]\s*/g
       while ((match = cnPattern.exec(answerText)) !== null) {
         matches.push({
