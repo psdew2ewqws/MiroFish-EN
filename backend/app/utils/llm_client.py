@@ -5,8 +5,9 @@ LLM客户端封装
 
 import json
 import re
+import time
 from typing import Optional, Dict, Any, List
-from openai import OpenAI
+from openai import OpenAI, RateLimitError
 
 from ..config import Config
 
@@ -61,11 +62,18 @@ class LLMClient:
         if response_format:
             kwargs["response_format"] = response_format
         
-        response = self.client.chat.completions.create(**kwargs)
-        content = response.choices[0].message.content
-        # 部分模型（如MiniMax M2.5）会在content中包含<think>思考内容，需要移除
-        content = re.sub(r'<think>[\s\S]*?</think>', '', content).strip()
-        return content
+        for attempt in range(5):
+            try:
+                response = self.client.chat.completions.create(**kwargs)
+                content = response.choices[0].message.content
+                content = re.sub(r'<think>[\s\S]*?</think>', '', content).strip()
+                return content
+            except RateLimitError as e:
+                wait = min(2 ** attempt * 2, 30)
+                print(f"[LLM] Rate limited, waiting {wait}s before retry ({attempt+1}/5)...")
+                time.sleep(wait)
+                if attempt == 4:
+                    raise
     
     def chat_json(
         self,
