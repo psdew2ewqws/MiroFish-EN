@@ -2,25 +2,37 @@
 
 <img src="./static/image/MiroFish_logo_compressed.jpeg" alt="MiroFish Logo" width="75%"/>
 
-A Simple and Universal Swarm Intelligence Engine, Predicting Anything
+# MiroFish-EN
+
+### A Swarm Intelligence Prediction Engine — Now in English
+
+*Forked from [MiroFish](https://github.com/666ghj/MiroFish) by the MiroFish team*
 
 [![GitHub Stars](https://img.shields.io/github/stars/psdew2ewqws/MiroFish-EN?style=flat-square&color=DAA520)](https://github.com/psdew2ewqws/MiroFish-EN/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/psdew2ewqws/MiroFish-EN?style=flat-square)](https://github.com/psdew2ewqws/MiroFish-EN/network)
 [![Docker](https://img.shields.io/badge/Docker-Build-2496ED?style=flat-square&logo=docker&logoColor=white)](https://hub.docker.com/)
+[![Original](https://img.shields.io/badge/Original-MiroFish-orange?style=flat-square)](https://github.com/666ghj/MiroFish)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square)](LICENSE)
 
 </div>
 
-## Overview
+---
 
-**MiroFish-EN** is the English fork of [MiroFish](https://github.com/666ghj/MiroFish) — a next-generation AI prediction engine powered by multi-agent technology.
+## What is this?
 
-Upload any document (news, reports, business plans, stories) and describe what you want to predict. MiroFish builds a parallel digital world with thousands of AI agents that interact, debate, and evolve — then generates a detailed prediction report.
+**MiroFish** is an AI prediction engine that simulates the future using thousands of AI agents. Upload a document, ask a question, and watch thousands of simulated people interact — then get a prediction report.
 
-**What makes this fork different:**
-- Fully translated UI, prompts, and reports (English)
-- Multi-provider LLM support (OpenAI, Groq, Together, OpenRouter, any OpenAI-compatible API)
-- Automatic rate limit retry
-- Lower barrier to entry for English-speaking users
+**This fork** makes it accessible to English speakers with multi-provider LLM support.
+
+### Why this fork exists
+
+The [original MiroFish](https://github.com/666ghj/MiroFish) is an incredible project, but the entire UI, prompts, and documentation are in Chinese. This fork:
+
+- **Full English UI** — Every button, label, log message, and report is in English
+- **English LLM prompts** — AI agents think, speak, and write reports in English
+- **Multi-provider support** — Use OpenAI, Groq (free), OpenRouter, Together AI, or any OpenAI-compatible API
+- **Rate limit protection** — Auto-retry with exponential backoff on 429 errors
+- **Better docs** — Clear setup instructions for English-speaking developers
 
 ## Quick Start
 
